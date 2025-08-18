@@ -375,17 +375,23 @@ function simulateData() {
     timestamp: data.timestamp
   };
 
-  // If simPush is checked, push to Firebase
+  // If simPush is checked, push only to main sensor paths
   if (simPush.checked) {
-    db.ref("sensorData").set(latestReading);
+    db.ref("SkinTemp").set(latestReading.temperature);
+    db.ref("BPM").set(latestReading.heartRate);
+    db.ref("Stress").set(latestReading.stressLevel);
   } else {
-    // Local simulation: update UI and set latestReading
+    // Local simulation only: update UI and alerts
     updateMomDashboard(latestReading);
     updateCaregiverDashboard(latestReading);
     checkAlerts(latestReading, true); // simulation mode
-    // Update chart instantly with simulated data
     if (healthChart) {
-      updateHealthChart(latestReading.temperature, latestReading.heartRate, latestReading.stressLevel, latestReading.timestamp);
+      updateHealthChart(
+        latestReading.temperature,
+        latestReading.heartRate,
+        latestReading.stressLevel,
+        latestReading.timestamp
+      );
     }
   }
 }
@@ -417,8 +423,10 @@ function simulateFiveMinutesPassed() {
   // Run the normal simulation alert check which will now pass
   checkAlerts(data, true);
 }
+
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
