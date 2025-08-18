@@ -67,7 +67,7 @@ if (healthCanvas && typeof Chart !== 'undefined') {
           backgroundColor: 'rgba(230,57,70,0.15)',
           tension: 0.35,
           pointRadius: 2,
-          fill: true,
+          fill: false,
           yAxisID: 'y1'
         },
         {
@@ -467,6 +467,7 @@ function updateCaregiverButton(data) {
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
