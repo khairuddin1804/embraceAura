@@ -424,8 +424,15 @@ function simulateFiveMinutesPassed() {
   checkAlerts(data, true);
 }
 
+function callNow() {
+  alert("📞 Calling caregiver...");
+  // You can integrate tel: link if on mobile:
+  // window.location.href = "tel:+60123456789";
+}
+
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
