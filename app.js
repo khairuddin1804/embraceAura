@@ -414,6 +414,7 @@ function simulateData() {
     // Local simulation only: update UI and alerts
     updateMomDashboard(latestReading);
     updateCaregiverDashboard(latestReading);
+    updateCaregiverButton(latestReading); 
     checkAlerts(latestReading, true); // simulation mode
     if (healthChart) {
       updateHealthChart(
@@ -443,6 +444,7 @@ function simulateFiveMinutesPassed() {
   // Update the UI and latestReading (sampler will add next minute)
   updateMomDashboard(data);
   updateCaregiverDashboard(data);
+  updateCaregiverButton(data);
   latestReading = data;
 
   // Add immediate chart point with the older timestamp so it appears on timeline
@@ -495,6 +497,7 @@ function updateCaregiverButton(data) {
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
