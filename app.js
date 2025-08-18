@@ -408,7 +408,7 @@ function simulateData() {
     // Local simulation only: update UI and alerts
     updateMomDashboard(latestReading);
     updateCaregiverDashboard(latestReading);
-    checkAlerts(latestReading, true); // simulation mode
+    checkAlerts(latestReading); // simulation mode
     if (healthChart) {
       updateHealthChart(
         latestReading.temperature,
@@ -455,6 +455,7 @@ function callNow() {
 }
 
 function updateCaregiverButton(data) {
+  console.log("updateCaregiverButton called. Data:", data);
   const btn = document.getElementById("caregiverButton");
   if (!btn) return;
 
@@ -475,6 +476,7 @@ function updateCaregiverButton(data) {
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
