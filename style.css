@@ -419,8 +419,12 @@ video {
   }
 }
 
+#caregiverButton {
+  display: none; /* hidden by default */
+}
 
 .hidden { display: none; }
+
 
 
 
