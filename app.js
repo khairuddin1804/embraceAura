@@ -63,82 +63,88 @@ if (healthCanvas && typeof Chart !== 'undefined') {
         {
           label: 'Temperature (°C)',
           data: tempSeries,
-          borderColor: 'rgb(220,53,69)', // red
-          tension: 0.2,
+          borderColor: '#e63946',
+          backgroundColor: 'rgba(230,57,70,0.15)',
+          tension: 0.35,
           pointRadius: 2,
+          fill: true,
           yAxisID: 'y1'
         },
         {
           label: 'Heart Rate (bpm)',
           data: hrSeries,
-          borderColor: 'rgb(54,162,235)', // blue
-          tension: 0.2,
+          borderColor: '#457b9d',
+          backgroundColor: 'rgba(69,123,157,0.15)',
+          tension: 0.35,
           pointRadius: 2,
+          fill: true,
           yAxisID: 'y2'
         },
         {
           label: 'Stress Level',
           data: stressSeries,
-          borderColor: 'rgb(40,167,69)', // green
-          tension: 0.2,
+          borderColor: '#2a9d8f',
+          backgroundColor: 'rgba(42,157,143,0.15)',
+          tension: 0.35,
           pointRadius: 2,
+          fill: true,
           yAxisID: 'y3'
         }
       ]
     },
     options: {
-  maintainAspectRatio: false,  // 📌 allow the chart to use full width
-  responsive: true,
-  interaction: { mode: 'index', intersect: false },
-
-  scales: {
-    x: {
-      title: { display: true, text: 'Time' },
-      ticks: {
-        maxRotation: 70,
-        minRotation: 45,
-        font: { size: 12 }      // larger font
+      responsive: true,
+      maintainAspectRatio: false, // 📱 mobile-friendly resizing
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { font: { size: 12 }, usePointStyle: true }
+        },
+        tooltip: { enabled: true, mode: 'nearest' }
+      },
+      scales: {
+        x: {
+          title: { display: true, text: 'Time' },
+          ticks: {
+            autoSkip: true,
+            maxRotation: 0,
+            font: { size: 11 }
+          },
+          grid: { display: false }
+        },
+        y1: {
+          type: 'linear',
+          position: 'left',
+          title: { display: true, text: 'Temperature (°C)' },
+          suggestedMin: 35,
+          suggestedMax: 40,
+          ticks: { font: { size: 11 } }
+        },
+        y2: {
+          type: 'linear',
+          position: 'right',
+          title: { display: true, text: 'Heart Rate (bpm)' },
+          suggestedMin: 40,
+          suggestedMax: 140,
+          grid: { drawOnChartArea: false },
+          ticks: { font: { size: 11 } }
+        },
+        y3: {
+          type: 'linear',
+          position: 'right',
+          offset: true,
+          title: { display: true, text: 'Stress Level' },
+          suggestedMin: 0,
+          suggestedMax: 100,
+          grid: { drawOnChartArea: false },
+          ticks: { font: { size: 11 } }
+        }
       }
-    },
-    y1: {
-      type: 'linear',
-      position: 'left',
-      title: { display: true, text: 'Temperature (°C)' },
-      suggestedMin: 35,
-      suggestedMax: 40,
-      ticks: { font: { size: 12 } }
-    },
-    y2: {
-      type: 'linear',
-      position: 'right',
-      title: { display: true, text: 'Heart Rate (bpm)' },
-      suggestedMin: 40,
-      suggestedMax: 140,
-      grid: { drawOnChartArea: false },
-      ticks: { font: { size: 12 } }
-    },
-    y3: {
-      type: 'linear',
-      position: 'right',
-      offset: true,
-      title: { display: true, text: 'Stress Level' },
-      suggestedMin: 0,
-      suggestedMax: 100,
-      grid: { drawOnChartArea: false },
-      ticks: { font: { size: 12 } }
     }
-  },
-  plugins: {
-    legend: {
-      position: 'bottom',
-      labels: {
-        font: { size: 12 }
-      }
-    }
-  }
-}
   });
 }
+
 
 // Format time label
 function formatTimeLabel(ts) {
@@ -461,6 +467,7 @@ function updateCaregiverButton(data) {
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
