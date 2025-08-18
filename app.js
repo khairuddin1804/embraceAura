@@ -445,10 +445,9 @@ function callNow() {
   // You can integrate tel: link if on mobile:
   // window.location.href = "tel:+60123456789";
 }
-
 function updateCaregiverButton(data) {
-  const btn = document.getElementById("caregiverButton");
-  if (!btn) return;
+  const card = document.getElementById("caregiverButton");
+  if (!card) return;
 
   const abnormal =
     data.temperature > HIGH_TEMP_THRESHOLD ||
@@ -456,9 +455,9 @@ function updateCaregiverButton(data) {
     data.heartRate > HIGH_HEARTRATE_THRESHOLD;
 
   if (abnormal) {
-    btn.style.display = "block"; // show button
+    card.style.display = "block"; // show whole card (header + button)
   } else {
-    btn.style.display = "none";  // hide button
+    card.style.display = "none";  // hide whole card
   }
 }
 
@@ -467,6 +466,7 @@ function updateCaregiverButton(data) {
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
