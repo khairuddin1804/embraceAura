@@ -120,7 +120,7 @@ if (healthCanvas && typeof Chart !== 'undefined') {
           title: { 
             display: true, 
             text: 'Temperature (°C)',
-            padding: { top: 0, bottom: isMobile ? 20 : 10 } // 👈 added
+            padding: { top: 0, bottom: isMobile ? 30 : 10 } // 👈 added
           },
           suggestedMin: 35,
           suggestedMax: 40,
@@ -133,7 +133,7 @@ if (healthCanvas && typeof Chart !== 'undefined') {
           title: { 
             display: true, 
             text: 'Heart Rate (bpm)',
-            padding: { top: 0, bottom: isMobile ? 20 : 10 } // 👈 added
+            padding: { top: 0, bottom: isMobile ? 30 : 10 } // 👈 added
           },
           suggestedMin: 40,
           suggestedMax: 140,
@@ -147,7 +147,7 @@ if (healthCanvas && typeof Chart !== 'undefined') {
           title: { 
             display: true, 
             text: 'Stress Level',
-            padding: { top: 0, bottom: isMobile ? 20 : 10 } // 👈 added
+            padding: { top: 0, bottom: isMobile ? 30 : 10 } // 👈 added
           },
           suggestedMin: 0,
           suggestedMax: 100,
@@ -495,6 +495,7 @@ function updateCaregiverButton(data) {
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
