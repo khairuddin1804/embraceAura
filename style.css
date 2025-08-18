@@ -486,24 +486,8 @@ video {
     max-width: 100%; /* buttons stretch full width */
   }
 }
-/* Hide all panels by default */
-.panel {
-  display: none;
-}
-
-/* Only show the active panel */
-.panel.active {
-  display: block;
-}
-.chart-container {
-  width:100%;
-  height:300px;
-  position:relative;
-}
-.chart-container canvas {
-  position:absolute;
-  inset:0;
-}
+.panel { display: none; }
+.panel.active { display: block; }
 
 
 
