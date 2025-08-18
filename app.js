@@ -447,25 +447,35 @@ function callNow() {
 }
 function updateCaregiverButton(data) {
   const card = document.getElementById("caregiverButton");
-  if (!card) return;
+  if (!card) {
+    console.log("❌ caregiverButton element not found");
+    return;
+  }
 
   const abnormal =
     data.temperature > HIGH_TEMP_THRESHOLD ||
     data.stressLevel > HIGH_STRESS_THRESHOLD ||
     data.heartRate > HIGH_HEARTRATE_THRESHOLD;
 
+  console.log("Incoming data:", data);
+  console.log("Abnormal status:", abnormal);
+
   if (abnormal) {
-    card.style.display = "block"; // show whole card (header + button)
+    card.style.display = "block"; 
+    console.log("✅ Showing caregiver card");
   } else {
-    card.style.display = "none";  // hide whole card
+    card.style.display = "none";  
+    console.log("🔒 Hiding caregiver card");
   }
 }
 
 
 
 
+
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
