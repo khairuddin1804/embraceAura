@@ -87,43 +87,56 @@ if (healthCanvas && typeof Chart !== 'undefined') {
       ]
     },
     options: {
-      animation: false,
-      responsive: true,
-      interaction: { mode: 'index', intersect: false },
-      scales: {
-        x: {
-          title: { display: true, text: 'Time' }
-        },
-        y1: {
-          type: 'linear',
-          display: true,
-          position: 'left',
-          title: { display: true, text: 'Temperature (°C)' },
-          suggestedMin: 35,
-          suggestedMax: 40
-        },
-        y2: {
-          type: 'linear',
-          display: true,
-          position: 'right',
-          title: { display: true, text: 'Heart Rate (bpm)' },
-          suggestedMin: 40,
-          suggestedMax: 140,
-          grid: { drawOnChartArea: false }
-        },
-        y3: {
-          type: 'linear',
-          display: true,
-          position: 'right',
-          offset: true,
-          title: { display: true, text: 'Stress Level' },
-          suggestedMin: 0,
-          suggestedMax: 100,
-          grid: { drawOnChartArea: false }
-        }
-      },
-      plugins: { legend: { position: 'bottom' } }
+  maintainAspectRatio: false,  // 📌 allow the chart to use full width
+  responsive: true,
+  interaction: { mode: 'index', intersect: false },
+
+  scales: {
+    x: {
+      title: { display: true, text: 'Time' },
+      ticks: {
+        maxRotation: 70,
+        minRotation: 45,
+        font: { size: 12 }      // larger font
+      }
+    },
+    y1: {
+      type: 'linear',
+      position: 'left',
+      title: { display: true, text: 'Temperature (°C)' },
+      suggestedMin: 35,
+      suggestedMax: 40,
+      ticks: { font: { size: 12 } }
+    },
+    y2: {
+      type: 'linear',
+      position: 'right',
+      title: { display: true, text: 'Heart Rate (bpm)' },
+      suggestedMin: 40,
+      suggestedMax: 140,
+      grid: { drawOnChartArea: false },
+      ticks: { font: { size: 12 } }
+    },
+    y3: {
+      type: 'linear',
+      position: 'right',
+      offset: true,
+      title: { display: true, text: 'Stress Level' },
+      suggestedMin: 0,
+      suggestedMax: 100,
+      grid: { drawOnChartArea: false },
+      ticks: { font: { size: 12 } }
     }
+  },
+  plugins: {
+    legend: {
+      position: 'bottom',
+      labels: {
+        font: { size: 12 }
+      }
+    }
+  }
+}
   });
 }
 
@@ -448,6 +461,7 @@ function updateCaregiverButton(data) {
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
