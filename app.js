@@ -299,14 +299,10 @@ function checkAlerts(data) {
   } else {
     hideSuggestions();
   }
+  updateCaregiverButton(data);
 
-    // Show caregiver button when any reading is abnormal
-    // Show caregiver button when any reading is abnormal
-      if (stressLevel > HIGH_STRESS_THRESHOLD || temperature > HIGH_TEMP_THRESHOLD || heartRate > HIGH_HEARTRATE_THRESHOLD) {
-      document.getElementById("caregiverButton").style.display = "block";  // Show caregiver button
-      } else {
-      document.getElementById("caregiverButton").style.display = "none";   // Hide caregiver button
-      }
+
+
 
 
 }
@@ -430,8 +426,24 @@ function callNow() {
   // window.location.href = "tel:+60123456789";
 }
 
+function updateCaregiverButton(data) {
+  const btn = document.getElementById("caregiverButton");
+  if (!btn) return;  // Exit if the element doesn't exist yet
+
+  // Check if any reading is above threshold
+  const abnormal =
+    data.temperature > HIGH_TEMP_THRESHOLD ||
+    data.stressLevel > HIGH_STRESS_THRESHOLD ||
+    data.heartRate > HIGH_HEARTRATE_THRESHOLD;
+
+  // Show or hide button
+  btn.style.display = abnormal ? "block" : "none";
+}
+
+
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
