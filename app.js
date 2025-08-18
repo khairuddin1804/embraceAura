@@ -104,7 +104,7 @@ if (healthCanvas && typeof Chart !== 'undefined') {
         },
         y2: {
           type: 'linear',
-          display: false,
+          display: true,
           position: 'right',
           title: { display: true, text: 'Heart Rate (bpm)' },
           suggestedMin: 40,
@@ -113,8 +113,9 @@ if (healthCanvas && typeof Chart !== 'undefined') {
         },
         y3: {
           type: 'linear',
-          display: false,
+          display: true,
           position: 'right',
+          offset: true,
           title: { display: true, text: 'Stress Level' },
           suggestedMin: 0,
           suggestedMax: 100,
@@ -443,6 +444,7 @@ function updateCaregiverButton(data) {
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
