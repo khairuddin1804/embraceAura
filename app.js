@@ -429,21 +429,21 @@ function callNow() {
 
 function updateCaregiverButton(data) {
   const btn = document.getElementById("caregiverButton");
-  if (!btn) return;  // Exit if the element doesn't exist yet
+  if (!btn) return;
 
-  // Check if any reading is above threshold
   const abnormal =
     data.temperature > HIGH_TEMP_THRESHOLD ||
     data.stressLevel > HIGH_STRESS_THRESHOLD ||
     data.heartRate > HIGH_HEARTRATE_THRESHOLD;
 
-  // Show or hide button
-  btn.style.display = abnormal ? "block" : "none";
+  btn.classList.toggle("hidden", !abnormal);
 }
+
 
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
