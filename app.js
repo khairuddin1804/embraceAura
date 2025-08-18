@@ -55,7 +55,8 @@ const healthCanvas = document.getElementById('healthChart');
 
 if (healthCanvas && typeof Chart !== 'undefined') {
   const ctx = healthCanvas.getContext('2d');
-  healthChart = new Chart(ctx, {
+  const isMobile = window.innerWidth < 600;
+    healthChart = new Chart(ctx, {
     type: 'line',
     data: {
       labels: chartLabels,
@@ -116,7 +117,11 @@ if (healthCanvas && typeof Chart !== 'undefined') {
         y1: {
           type: 'linear',
           position: 'left',
-          title: { display: true, text: 'Temperature (°C)' },
+          title: { 
+            display: true, 
+            text: 'Temperature (°C)',
+            padding: { top: 0, bottom: isMobile ? 20 : 10 } // 👈 added
+          },
           suggestedMin: 35,
           suggestedMax: 40,
           ticks: { font: { size: 11 } }
@@ -124,7 +129,12 @@ if (healthCanvas && typeof Chart !== 'undefined') {
         y2: {
           type: 'linear',
           position: 'right',
-          title: { display: true, text: 'Heart Rate (bpm)' },
+          offset: true, // 👈 ensures it pushes away from y1
+          title: { 
+            display: true, 
+            text: 'Heart Rate (bpm)',
+            padding: { top: 0, bottom: isMobile ? 20 : 10 } // 👈 added
+          },
           suggestedMin: 40,
           suggestedMax: 140,
           grid: { drawOnChartArea: false },
@@ -133,8 +143,12 @@ if (healthCanvas && typeof Chart !== 'undefined') {
         y3: {
           type: 'linear',
           position: 'right',
-          offset: true,
-          title: { display: true, text: 'Stress Level' },
+          offset: true, // 👈 ensures it pushes further out
+          title: { 
+            display: true, 
+            text: 'Stress Level',
+            padding: { top: 0, bottom: isMobile ? 20 : 10 } // 👈 added
+          },
           suggestedMin: 0,
           suggestedMax: 100,
           grid: { drawOnChartArea: false },
@@ -475,6 +489,7 @@ function updateCaregiverButton(data) {
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
