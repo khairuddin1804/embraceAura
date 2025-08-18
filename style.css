@@ -487,6 +487,18 @@ video {
   }
 }
 
+#healthChart {
+  width: 100% !important;
+  height: 300px !important;
+  max-height: 60vh;
+}
+
+@media (max-width: 600px) {
+  #healthChart {
+    height: 220px !important;
+  }
+}
+
 
 
 
