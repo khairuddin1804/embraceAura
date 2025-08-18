@@ -436,13 +436,19 @@ function updateCaregiverButton(data) {
     data.stressLevel > HIGH_STRESS_THRESHOLD ||
     data.heartRate > HIGH_HEARTRATE_THRESHOLD;
 
-  btn.classList.toggle("hidden", !abnormal);
+  if (abnormal) {
+    btn.style.display = "block"; // show button
+  } else {
+    btn.style.display = "none";  // hide button
+  }
 }
+
 
 
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
