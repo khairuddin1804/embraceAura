@@ -466,12 +466,18 @@ function updateCaregiverButton(data) {
     return;
   }
 
+  // ✅ Normalize keys (use real values if available, otherwise fall back to simulation keys)
+  const temp   = data.temperature  ?? data.simTemp;
+  const stress = data.stressLevel  ?? data.simStress;
+  const heart  = data.heartRate    ?? data.simHeart;
+
   const abnormal =
-    data.temperature > HIGH_TEMP_THRESHOLD ||
-    data.stressLevel > HIGH_STRESS_THRESHOLD ||
-    data.heartRate > HIGH_HEARTRATE_THRESHOLD;
+    temp > HIGH_TEMP_THRESHOLD ||
+    stress > HIGH_STRESS_THRESHOLD ||
+    heart > HIGH_HEARTRATE_THRESHOLD;
 
   console.log("Incoming data:", data);
+  console.log(`Using -> temp: ${temp}, stress: ${stress}, heart: ${heart}`);
   console.log("Abnormal status:", abnormal);
 
   if (abnormal) {
@@ -489,6 +495,7 @@ function updateCaregiverButton(data) {
 
 window.simulateData = simulateData;
 window.simulateFiveMinutesPassed = simulateFiveMinutesPassed;
+
 
 
 
